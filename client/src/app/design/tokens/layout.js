@@ -144,7 +144,9 @@ export const SIZES = {
   // One desktop page frame for every page with side columns (Dashboard, Problems, Aptitude, Community): the page
   // width is `dashboardMaxWidth`, the left column is `sidebar` (md / lg), the right column is `rail`, and the
   // columns stick `stickyTop` below the top of the window.
-  desktopFrame: { sidebar: { md: 200, lg: 232 }, rail: 340, stickyTop: 84 },
+  // `sidebarResize` is the draggable Dashboard sidebar: it never grows past `maxShare` of the page width, the grip is
+  // `handle` wide, one arrow key press moves it `keyStep`, and once it is wider than `railHideAbove` the right rail steps aside.
+  desktopFrame: { sidebar: { md: 200, lg: 232 }, rail: 340, stickyTop: 84, sidebarResize: { maxShare: 0.4, handle: 12, keyStep: 16, railHideAbove: 260, line: 2 } },
   // Desktop "Create post" dialog and the docked messaging panel at the bottom right of the Community page.
   composeDialog: { width: 744, minHeight: 520 },
   messagingDock: { width: 320, height: 480 },

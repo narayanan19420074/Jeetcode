@@ -24,6 +24,7 @@ export default function DashboardDesktopView({ dashboard }) {
   return (
     <DesktopFrame
       showRail={showRail}
+      resizableSidebar
       sidebar={<DashboardSidebarColumn dashboard={dashboard} />}
       rail={<RightRail user={user} isAuthenticated={isAuthenticated} progress={progress} activity={activity} />}
       renderContent={(isPageOneWindowTall) => <DesktopContentColumn dashboard={dashboard} isPageOneWindowTall={isPageOneWindowTall} />}

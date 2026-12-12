@@ -5,7 +5,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import MobileBottomNav, { showMobileBottomNav } from './MobileBottomNav';
 import FreeAccessBanner from './FreeAccessBanner';
-import { AdminModePill } from './AdminModeSwitch';
+import { useRememberMode } from './AdminModeSwitch';
 import EmailVerifyBanner from './EmailVerifyBanner';
 import FriendsRealtime from '../features/friends/friendsRealtime';
 import FriendInviteGate from '../features/friends/common/FriendInviteGate';
@@ -78,6 +78,8 @@ export default function MainLayout() {
   const { pathname, search, hash } = useLocation();
   const isDesktop = useMediaQuery(useTheme().breakpoints.up('md'));
   useScrollToTopOnNavigate(pathname, hash);
+  // Opening the normal app counts as user mode; it decides where an admin lands after the next sign-in.
+  useRememberMode('user');
 
   const bottomNav = showMobileBottomNav(pathname);
   const pageLook = { libraryLook: isLibraryRoute(pathname, search), desktopLook: usesDesktopLook(pathname), flatDesktop: isFlatDesktopPath(pathname), whitePage: usesWhitePage(pathname, search) };
@@ -95,7 +97,6 @@ export default function MainLayout() {
           <Outlet />
         </Box>
         {bottomNav && <MobileBottomNav />}
-        <AdminModePill />
       </DesktopLookProvider>
     </Box>
   );
