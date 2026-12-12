@@ -5,5 +5,5 @@ import { useLibraryPalette } from './libraryStyle';
 // identical: library chip colour, hairline border and the dialog radius, with the content stacked in an even grid.
 export function useLibraryCardSx() {
   const pal = useLibraryPalette();
-  return { display: 'grid', gap: 2, p: 2, borderRadius: RADII_PX.dialog, bgcolor: pal.chip, border: `1px solid ${pal.border}` };
+  return { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 2, p: 2, borderRadius: RADII_PX.dialog, bgcolor: pal.chip, border: `1px solid ${pal.border}` };
 }

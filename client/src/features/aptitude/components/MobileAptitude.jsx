@@ -8,13 +8,13 @@ import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
 import { tint } from '../../dashboard/dashboardUtils';
 import { HeaderTile, LibraryFont, useLibraryPalette } from '../../dashboard/components/libraryStyle';
-import RoadMap from './RoadMap';
-import { COLOR_PALETTE, FONT_SIZES, FONT_WEIGHTS, RADII_PX, Z_INDEX, MOTION } from '../../../app/design/designTokens';
+import LevelList from '../common/LevelList';
+import { COLOR_PALETTE, FONT_SIZES, FONT_WEIGHTS, RADII_PX, Z_INDEX } from '../../../app/design/designTokens';
 
 // Phone layout of the Aptitude page. It follows the phone Problems page: same page padding, back button,
-// centred header, progress bar, pill button and type sizes. The level map climbs from the bottom to the top.
+// centred header, progress bar, pill button and type sizes. The levels follow as a list of cards.
 
-export default function MobileAptitude({ tracks, track, trackPatterns, cleared, currentIndex, alienKind, trackTheme, loading, error, onPickTrack }) {
+export default function MobileAptitude({ tracks, track, trackPatterns, cleared, currentIndex, trackTheme, loading, error, onPickTrack }) {
   const navigate = useNavigate();
   const pal = useLibraryPalette();
   const isAuthenticated = useSelector((s) => s.auth.isAuthenticated);
@@ -49,7 +49,7 @@ export default function MobileAptitude({ tracks, track, trackPatterns, cleared, 
                 aria-valuenow={cleared}
                 sx={{ width: 162, height: 8, borderRadius: RADII_PX.pill, bgcolor: tint(COLOR_PALETTE.custom.amberF2B63C, 28), overflow: 'hidden' }}
               >
-                <Box sx={{ width: `${Math.min((cleared / total) * 100, 100)}%`, height: '100%', borderRadius: RADII_PX.pill, bgcolor: COLOR_PALETTE.custom.amberF2B63C, transition: `width ${MOTION.deliberate}ms` }} />
+                <Box sx={{ width: `${Math.min((cleared / total) * 100, 100)}%`, height: '100%', borderRadius: RADII_PX.pill, bgcolor: COLOR_PALETTE.custom.amberF2B63C }} />
               </Box>
               <Typography sx={{ fontWeight: FONT_WEIGHTS.bold, fontSize: FONT_SIZES.heading, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
                 {cleared}
@@ -131,7 +131,7 @@ export default function MobileAptitude({ tracks, track, trackPatterns, cleared, 
         </Alert>
       )}
 
-      {/* Level map */}
+      {/* Levels */}
       <Box sx={{ mt: 1.5 }}>
         {loading ? (
           <PageLoader />
@@ -141,16 +141,7 @@ export default function MobileAptitude({ tracks, track, trackPatterns, cleared, 
           </Typography>
         ) : (
           <ThemeProvider theme={trackTheme}>
-            <LibraryFont>
-              <RoadMap
-                key={track.key}
-                compact
-                patterns={trackPatterns}
-                currentIndex={currentIndex}
-                alienKind={alienKind}
-                onOpen={(pattern) => navigate(`/aptitude/${pattern.slug}`)}
-              />
-            </LibraryFont>
+            <LevelList patterns={trackPatterns} currentIndex={currentIndex} onOpen={(pattern) => navigate(`/aptitude/${pattern.slug}`)} />
           </ThemeProvider>
         )}
       </Box>

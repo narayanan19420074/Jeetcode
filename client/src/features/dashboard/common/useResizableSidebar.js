@@ -39,8 +39,8 @@ function useWidthActions(maxWidth, draftWidth, setDraftWidth, store) {
 
 // Learners can widen the Dashboard sidebar by dragging its edge, up to 40% of the page. The size is remembered on this device.
 // Once the sidebar is wider than the default, the right rail (streak and calendar) is hidden so the page keeps enough room for the content.
-export default function useResizableSidebar(frameRef, enabled) {
-  const [stored, store] = useStoredValue(STORAGE_KEY);
+export default function useResizableSidebar(frameRef, enabled, storageKey = STORAGE_KEY) {
+  const [stored, store] = useStoredValue(storageKey);
   const [draftWidth, setDraftWidth] = useState(null);
   const frameWidth = useFrameWidth(frameRef, enabled);
   const maxWidth = Math.max(MIN_WIDTH, Math.floor(frameWidth * sidebarResize.maxShare));

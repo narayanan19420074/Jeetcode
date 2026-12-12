@@ -98,6 +98,8 @@ export const SIZES = {
   phoneSearchHeight: 40,
   // Thin progress bar in the cards of the Exams page.
   progressBarHeight: 6,
+  // Aptitude level list: the round number / status badge at the start of a level card.
+  levelBadge: 40,
   // Progress track under the centred title of a phone Library page (topic and lesson pages).
   phoneProgressTrackWidth: 162,
   phonePageMaxWidth: 640,

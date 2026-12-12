@@ -2,7 +2,6 @@ import { useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { createTheme, darken, lighten, useTheme } from '@mui/material/styles';
-import { rankForPath } from '../components/gamification';
 import { fetchPatterns } from '../aptitudeSlice';
 import { TRACKS, isCleared, trackOf } from './aptitudeTracks';
 import { COLOR_PALETTE } from '../../../app/design/designTokens';
@@ -50,11 +49,10 @@ export default function useAptitudePage() {
   const { visibleTracks, track, trackPatterns, pickTrack } = useTrackSelection(patterns);
   const trackTheme = useTrackTheme(track);
   const currentIndex = useCurrentLevel(trackPatterns);
-  const rank = rankForPath(patterns.filter(isCleared).length, patterns.length);
   const withAccent = (item) => ({ ...item, color: item.color || accent });
 
   return {
     tracks: visibleTracks.map(withAccent), track: withAccent(track), trackPatterns, pickTrack, trackTheme, currentIndex,
-    cleared: trackPatterns.filter(isCleared).length, alienKind: rank.alien.key, loading: patternsStatus === 'loading', error,
+    cleared: trackPatterns.filter(isCleared).length, loading: patternsStatus === 'loading', error,
   };
 }

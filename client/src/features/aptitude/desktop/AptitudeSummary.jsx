@@ -3,15 +3,15 @@ import { useNavigate } from 'react-router-dom';
 import { Box, Button, Stack, Typography } from '@mui/material';
 import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
 import { useLibraryCardSx } from '../../dashboard/components/libraryCardStyles';
-import AptitudeProgressRing from './AptitudeProgressRing';
+import LevelProgressBar from '../common/LevelProgressBar';
 import { LIB_TRACKING, libSectionTitleSx } from '../../dashboard/components/libraryStyle';
 import { FONT_SIZES, FONT_WEIGHTS, RADII_PX, SIZES } from '../../../app/design/designTokens';
 
 function CardHeading({ track }) {
   return (
     <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-      {cloneElement(track.icon, { sx: { fontSize: FONT_SIZES.display } })}
-      <Typography component="h1" sx={libSectionTitleSx}>{track.label}</Typography>
+      {cloneElement(track.icon, { sx: { fontSize: FONT_SIZES.display, flexShrink: 0 } })}
+      <Typography component="h1" sx={{ ...libSectionTitleSx, minWidth: SIZES.flexShrinkMinWidth, overflowWrap: 'anywhere' }}>{track.label}</Typography>
     </Stack>
   );
 }
@@ -36,7 +36,12 @@ export default function AptitudeSummary({ track, trackPatterns, cleared, current
   return (
     <Box component="section" aria-label={`${track.label} progress`} sx={cardSx}>
       <CardHeading track={track} />
-      <AptitudeProgressRing value={cleared} max={total} loading={loading} />
+      {!loading && total > 0 && (
+        <Box sx={{ display: 'grid', gap: 1 }}>
+          <Typography variant="body2" color="text.secondary">{cleared} of {total} levels cleared</Typography>
+          <LevelProgressBar value={cleared} max={total} label="Levels cleared" />
+        </Box>
+      )}
       {!loading && total > 0 && <ContinueButton label={actionLabel(cleared, total)} onClick={() => current && navigate(`/aptitude/${current.slug}`)} />}
     </Box>
   );
