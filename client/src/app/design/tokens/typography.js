@@ -2,13 +2,14 @@
 // Re-exported by app/design/designTokens.js: import from there, not from this file.
 
 // ---------------------------------------------------------------- typography
-// One sans family for the whole product. `library` stays as an alias so the Library pages follow the same family.
-const SANS_STACK = '"Geist", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+// One sans family for the whole product: the same native system font stack LeetCode uses, so text looks familiar on every device
+// (San Francisco on Apple, Segoe UI on Windows, Roboto on Android). `library` stays as an alias so the Library pages follow it.
+const SANS_STACK = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 export const FONTS = {
   sans: SANS_STACK,
   library: SANS_STACK,
   // Reserved for code, problem IDs and statistics.
-  mono: '"JetBrains Mono", "Fira Code", monospace',
+  mono: 'Menlo, Monaco, Consolas, "Courier New", monospace',
 };
 
 // The only font weights the product uses. Components pick a role, never a raw number.

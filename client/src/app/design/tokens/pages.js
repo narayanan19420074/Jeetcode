@@ -2,6 +2,7 @@
 // Re-exported by app/design/designTokens.js: import from there, not from this file.
 import { RADII_PX } from './layout.js';
 import { SURFACES } from './colors.js';
+import { FONTS } from './typography.js';
 import { COLOR_PALETTE, withAlpha } from './colorPalette.js';
 
 // ---------------------------------------------------------------- pages that render before the app loads
@@ -50,5 +51,5 @@ export const OFFLINE_GAME = {
   pillBorder: '#DDE3EC',
   radiusPill: RADII_PX.pill,
   radiusCircle: RADII_PX.circle,
-  font: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+  font: FONTS.sans,
 };

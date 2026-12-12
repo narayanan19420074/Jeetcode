@@ -3,7 +3,7 @@ import MonetizationOnRoundedIcon from '@mui/icons-material/MonetizationOnRounded
 import WorkspacePremiumRoundedIcon from '@mui/icons-material/WorkspacePremiumRounded';
 import SchoolRoundedIcon from '@mui/icons-material/SchoolRounded';
 import { FF } from '../quests/questUtils';
-import { COLOR_PALETTE, withAlpha, FONT_WEIGHTS, hexAlpha, SHADOWS } from '../../app/design/designTokens';
+import { COLOR_PALETTE, withAlpha, FONT_WEIGHTS, FONTS, hexAlpha, SHADOWS } from '../../app/design/designTokens';
 
 export const fmt = (n) => Number(n || 0).toLocaleString('en-IN');
 export const fmtDate = (d) => (d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
@@ -59,7 +59,7 @@ function Defs() {
 
 function Print({ x, y, c, size = 16, label = true }) {
   return (
-    <g textAnchor="middle" fontFamily="'JetBrains Mono', monospace" fontWeight="700">
+    <g textAnchor="middle" fontFamily={FONTS.mono} fontWeight="700">
       <text x={x} y={y} fontSize={size} fill={c}>{'</>'}</text>
       {label && <text x={x} y={y + size * 0.78} fontSize={size * 0.5} fill={INK} letterSpacing="0.8">JeetCode</text>}
     </g>

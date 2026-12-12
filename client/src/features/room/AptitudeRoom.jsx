@@ -22,9 +22,9 @@ import QuestionStimulus from '../aptitude/components/QuestionStimulus';
 import { DIFFICULTY } from '../aptitude/components/aptitudeUi';
 import FloatingCall from './FloatingCall';
 import ChatPanel from './ChatPanel';
-import { COLOR_PALETTE, FONT_SIZES, FONT_WEIGHTS, RADII_PX, RADII } from '../../app/design/designTokens';
+import { COLOR_PALETTE, FONT_SIZES, FONT_WEIGHTS, FONTS, RADII_PX, RADII } from '../../app/design/designTokens';
 
-const MONO = '"JetBrains Mono", monospace';
+const MONO = FONTS.mono;
 const LETTERS = ['A', 'B', 'C', 'D'];
 const STATE_COLOR = { correct: 'success', wrong: 'error', selected: 'primary' };
 
