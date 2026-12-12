@@ -39,6 +39,16 @@ export function NavButton({ active, icon: Icon, label, count, accent, onClick, t
   );
 }
 
+// Small heading above a group of sidebar entries (Practice, Compete).
+export function SectionLabel({ children }) {
+  const pal = useLibraryPalette();
+  return (
+    <Typography component="h2" variant="overline" sx={{ mt: 2, mb: 0.5, px: 2, color: pal.muted, fontWeight: FONT_WEIGHTS.bold }}>
+      {children}
+    </Typography>
+  );
+}
+
 export function ListsHeader({ atLimit, onCreate }) {
   const pal = useLibraryPalette();
   return (

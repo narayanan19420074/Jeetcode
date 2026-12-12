@@ -6,39 +6,49 @@ import MilitaryTechRoundedIcon from '@mui/icons-material/MilitaryTechRounded';
 import ExploreRoundedIcon from '@mui/icons-material/ExploreRounded';
 import SchoolRoundedIcon from '@mui/icons-material/SchoolRounded';
 import LeaderboardRoundedIcon from '@mui/icons-material/LeaderboardRounded';
-import InsightsRoundedIcon from '@mui/icons-material/InsightsRounded';
 import StarRoundedIcon from '@mui/icons-material/StarRounded';
 import ListAltRoundedIcon from '@mui/icons-material/ListAltRounded';
 import LockRoundedIcon from '@mui/icons-material/LockRounded';
-import WorkspacePremiumRoundedIcon from '@mui/icons-material/WorkspacePremiumRounded';
+import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded';
+import ExpandLessRoundedIcon from '@mui/icons-material/ExpandLessRounded';
 import { NameDialog } from './ListDialogs';
-import { ListsHeader, NavButton } from './SidebarParts';
+import { ListsHeader, NavButton, SectionLabel } from './SidebarParts';
 import { COLOR_PALETTE, FONT_SIZES } from '../../../app/design/designTokens';
 
-export const NAV_ITEMS = [
-  { view: 'library', label: 'Library', icon: LibraryBooksRoundedIcon },
-  { view: 'contest', label: 'Contest', icon: MilitaryTechRoundedIcon },
-  { view: 'quests', label: 'Quests', icon: EmojiEventsRoundedIcon },
-  { view: 'explore', label: 'Explore', icon: ExploreRoundedIcon },
-  { view: 'plans', label: 'Study Plan', icon: SchoolRoundedIcon },
-  { view: 'leaderboard', label: 'Leaderboard', icon: LeaderboardRoundedIcon },
-  // The Profile is reached from the account menu in the navbar; friends from Messages in Community.
-  { view: 'stats', label: 'My stats', icon: InsightsRoundedIcon },
-  { view: 'billing', label: 'Plans', icon: WorkspacePremiumRoundedIcon },
+// Two groups keep the sidebar short to scan. My stats and Plans live in the account menu of the top bar.
+export const NAV_GROUPS = [
+  {
+    label: 'Practice',
+    items: [
+      { view: 'library', label: 'Library', icon: LibraryBooksRoundedIcon },
+      { view: 'explore', label: 'Explore', icon: ExploreRoundedIcon },
+      { view: 'plans', label: 'Study Plan', icon: SchoolRoundedIcon },
+    ],
+  },
+  {
+    label: 'Compete',
+    items: [
+      { view: 'contest', label: 'Contest', icon: MilitaryTechRoundedIcon },
+      { view: 'leaderboard', label: 'Leaderboard', icon: LeaderboardRoundedIcon },
+      { view: 'quests', label: 'Quests', icon: EmojiEventsRoundedIcon },
+    ],
+  },
 ];
+
+// Lists beyond this number are folded away until the learner asks for them. The open list always stays visible.
+const COLLAPSED_LIST_COUNT = 3;
 
 // Same blue star as the Favorites card on the phone home.
 const FAVORITE_STAR = COLOR_PALETTE.custom.blue3F8CE8;
 
-function ViewButtons({ view, onView }) {
-  return NAV_ITEMS.map(({ view: v, label, icon }) => (
-    <NavButton
-      key={v}
-      active={view === v}
-      icon={icon}
-      label={label}
-      onClick={() => onView(v)}
-    />
+function NavGroups({ view, onView }) {
+  return NAV_GROUPS.map((group) => (
+    <Box key={group.label} component="section" aria-label={group.label}>
+      <SectionLabel>{group.label}</SectionLabel>
+      {group.items.map(({ view: itemView, label, icon }) => (
+        <NavButton key={itemView} active={view === itemView} icon={icon} label={label} onClick={() => onView(itemView)} />
+      ))}
+    </Box>
   ));
 }
 
@@ -66,6 +76,28 @@ export function ListButtons({ lists, view, activeListId, onSelectList }) {
   });
 }
 
+function visibleLists(lists, expanded, activeListId) {
+  if (expanded || lists.length <= COLLAPSED_LIST_COUNT) return lists;
+  const firstLists = lists.slice(0, COLLAPSED_LIST_COUNT);
+  const openList = lists.find((list) => list.id === activeListId);
+  return openList && !firstLists.includes(openList) ? [...firstLists.slice(0, COLLAPSED_LIST_COUNT - 1), openList] : firstLists;
+}
+
+function MyLists({ lists, maxLists, view, activeListId, onSelectList, onCreate }) {
+  const [expanded, setExpanded] = useState(false);
+  const shown = visibleLists(lists, expanded, activeListId);
+  const hiddenCount = lists.length - shown.length;
+  return (
+    <>
+      <ListsHeader atLimit={lists.length >= maxLists} onCreate={onCreate} />
+      <ListButtons lists={shown} view={view} activeListId={activeListId} onSelectList={onSelectList} />
+      {lists.length > COLLAPSED_LIST_COUNT && (
+        <NavButton dense icon={expanded ? ExpandLessRoundedIcon : ExpandMoreRoundedIcon} label={expanded ? 'Show fewer lists' : `Show ${hiddenCount} more`} onClick={() => setExpanded(!expanded)} />
+      )}
+    </>
+  );
+}
+
 // Desktop: vertical rail. Every entry opens in the main area. Phones reach the same sections from the navigation menu.
 export default function DashboardSidebar({ view, activeListId, lists, onView, onSelectList, onCreateList, maxLists }) {
   const [creating, setCreating] = useState(false);
@@ -80,9 +112,8 @@ export default function DashboardSidebar({ view, activeListId, lists, onView, on
   return (
     <>
       <Box component="nav" aria-label="Dashboard sections" sx={{ display: { xs: 'none', md: 'flex' }, flexDirection: 'column', gap: 0 }}>
-        <ViewButtons view={view} onView={onView} />
-        <ListsHeader atLimit={lists.length >= maxLists} onCreate={() => setCreating(true)} />
-        <ListButtons lists={lists} view={view} activeListId={activeListId} onSelectList={onSelectList} />
+        <NavGroups view={view} onView={onView} />
+        <MyLists lists={lists} maxLists={maxLists} view={view} activeListId={activeListId} onSelectList={onSelectList} onCreate={() => setCreating(true)} />
       </Box>
       <NameDialog open={creating} title="Create a list" confirmLabel="Create" onClose={() => setCreating(false)} onConfirm={createList} />
     </>

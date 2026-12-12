@@ -34,8 +34,10 @@ export default function useNavbarActions() {
     licenseModalOpen,
     closeLicenseModal: () => setLicenseModalOpen(false),
     openLicenseModal,
-    // The Job profile is the main profile. My stats is reached from the dashboard sidebar.
+    // The Job profile is the main profile. My stats and Plans open in the dashboard's main area.
     goToProfile: goTo(OWN_JOB_PROFILE_PATH),
+    goToStats: goTo('/dashboard?view=stats'),
+    goToPlans: goTo('/dashboard?view=billing'),
     goToSettings: goTo('/settings'),
     goToHelp: goTo('/help'),
     logout,
